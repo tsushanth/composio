@@ -17686,6 +17686,22 @@
             "schema": {
               "type": "string",
               "enum": [
+                "native",
+                "custom",
+                "all"
+              ],
+              "description": "Filter by toolkit provenance: \"native\" (Composio-managed), \"custom\" (project-registered custom toolkits), or \"all\". Takes precedence over managed_by when both are supplied.",
+              "example": "custom"
+            },
+            "required": false,
+            "description": "Filter toolkits by provenance (alias over managed_by)",
+            "name": "type",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
                 "usage",
                 "alphabetically"
               ],
@@ -17762,6 +17778,15 @@
                             "type": "string",
                             "description": "Human-readable name of the toolkit",
                             "example": "GitHub"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "native",
+                              "custom"
+                            ],
+                            "description": "Toolkit provenance: \"native\" for Composio-managed toolkits, \"custom\" for a project-registered custom (MCP) toolkit",
+                            "example": "native"
                           },
                           "auth_schemes": {
                             "type": "array",
@@ -17898,6 +17923,7 @@
                         "required": [
                           "slug",
                           "name",
+                          "type",
                           "is_local_toolkit",
                           "deprecated",
                           "meta"
@@ -18143,6 +18169,15 @@
                       "type": "string",
                       "description": "Human-readable name of the toolkit",
                       "example": "GitHub"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "native",
+                        "custom"
+                      ],
+                      "description": "Toolkit provenance: \"native\" for Composio-managed toolkits, \"custom\" for a project-registered custom (MCP) toolkit",
+                      "example": "native"
                     },
                     "enabled": {
                       "type": "boolean",
@@ -18623,6 +18658,7 @@
                   "required": [
                     "slug",
                     "name",
+                    "type",
                     "enabled",
                     "composio_managed_auth",
                     "is_local_toolkit",
@@ -18767,6 +18803,15 @@
                             "description": "Human-readable name of the toolkit",
                             "example": "GitHub"
                           },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "native",
+                              "custom"
+                            ],
+                            "description": "Toolkit provenance: \"native\" for Composio-managed toolkits, \"custom\" for a project-registered custom (MCP) toolkit",
+                            "example": "native"
+                          },
                           "auth_schemes": {
                             "type": "array",
                             "items": {
@@ -18902,6 +18947,7 @@
                         "required": [
                           "slug",
                           "name",
+                          "type",
                           "is_local_toolkit",
                           "deprecated",
                           "meta"

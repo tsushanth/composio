@@ -12466,6 +12466,10 @@
       "OAUTH2",
       "API_KEY"
     ],
+    "composioManagedAuthSchemes": [
+      "OAUTH2",
+      "OAUTH2"
+    ],
     "toolCount": 47,
     "triggerCount": 12,
     "version": "20260703_01",
